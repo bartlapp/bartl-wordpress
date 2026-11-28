@@ -4,6 +4,8 @@ A historical WordPress, MySQL and Docker Compose example of restoring applicatio
 
 Start with the [Bartl philosophy](https://github.com/bartlapp/bartl-app/blob/main/docs/philosophy.md), the [current application contract](https://github.com/bartlapp/bartl-app/blob/main/docs/application-contract.md) and [How to bartlize](https://github.com/bartlapp/bartl-app/blob/main/docs/how-to-bartlize.md) for new implementations. The procedure below describes this example, not additional Bartl requirements.
 
+Documentation changes follow the shared [ownership rule](https://github.com/bartlapp/bartl-app/blob/main/AGENTS.md#documentation-ownership).
+
 ## The design point
 
 There is no separate `restore.sh`. This example selects its path from a local version marker and backup availability:
@@ -20,8 +22,7 @@ Moving to another host or provider reuses the application-and-state reconstructi
 
 ## Prerequisites
 
-- A Linux host with Docker and Docker Compose.
-- Nothing provider-specific inside the Bartl restore path. No managed database, no object-store API, no cloud snapshot. The stack runs identically on any compatible Linux host with Docker and Docker Compose; provisioning and access remain outside that path.
+Use a disposable Linux host with Docker and Docker Compose. This example does not provision the host or retain backups outside it.
 
 ## Quickstart
 
@@ -97,13 +98,9 @@ backup.sh                 snapshot state into a portable, checksummed blob
 override-entrypoint.sh    multi-container startup choreography (compose only)
 ```
 
-Two scripts, not three. The absence of `restore.sh` is the design point.
-
 ## Scope
 
-Bartl covers application, infrastructure and responsibility for the complete service. This example covers only a bounded application-state mechanism. It does not supply independently retained backups, infrastructure provisioning, user and dependency access, controlled cutover or a complete recovery-time guarantee.
-
-The Compose marker choreography is specific to this example. Kubernetes initContainers and readiness probes are not a general replacement for application lifecycle coordination: readiness does not stop background writers, and an init container cannot wait for a main process in its own Pod. Select coordination from the application's native procedures under the current contract.
+This example does not supply independent backup custody, infrastructure provisioning, dependency access or controlled production cutover. Its marker choreography is historical implementation, not a recommended lifecycle for new packages. New implementations use the application-specific native procedures under the linked contract.
 
 ## License
 
