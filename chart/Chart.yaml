@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: v2
+name: bartl-wordpress
+description: WordPress with MariaDB and namespace-scoped lifecycle coordination
+type: application
+version: 0.1.0
+appVersion: "7.1.4"
+kubeVersion: ">=1.30.0-0"
